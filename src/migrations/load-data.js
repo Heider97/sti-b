@@ -76,23 +76,23 @@ async function generateUser() {
     //   roles: [ROLE_MODERATOR._id],
     // });
 
-    let user6 = await db.user.create({
-      email: "user6@gmail.com",
-      password: bcrypt.hashSync("user6", 8),
-      roles: [ROLE_USER._id],
-    });
+    // let user6 = await db.user.create({
+    //   email: "user6@gmail.com",
+    //   password: bcrypt.hashSync("user6", 8),
+    //   roles: [ROLE_USER._id],
+    // });
 
-    await db.student.create({
-      name: "User6",
-      lastname: "test",
-      user: user6._id,
-      learningStyleDimensions: [
-        "62d3113ee1e1633e5b6d7ef3",
-        "62d3113ee1e1633e5b6d7ef7",
-        "62d3113ee1e1633e5b6d7ef5"
-      ],
-      course: [course[0]._id],
-    });
+    // await db.student.create({
+    //   name: "User6",
+    //   lastname: "test",
+    //   user: user6._id,
+    //   learningStyleDimensions: [
+    //     "62d3113ee1e1633e5b6d7ef3",
+    //     "62d3113ee1e1633e5b6d7ef7",
+    //     "62d3113ee1e1633e5b6d7ef5"
+    //   ],
+    //   course: [course[0]._id],
+    // });
 
 
     // let laura = await db.user.create({
@@ -121,28 +121,28 @@ async function generateUser() {
     //   course: [course[0]._id],
     // });
 
-    // _students.forEach(async (student) => {
-    //   let user = await db.user.create({
-    //     email: student.email,
-    //     password: bcrypt.hashSync("12345", 8),
-    //     roles: [ROLE_USER._id],
-    //   });
+    _students.forEach(async (student) => {
+      let user = await db.user.create({
+        email: student.email,
+        password: bcrypt.hashSync(student.password, 8),
+        roles: [ROLE_USER._id],
+      });
 
-    //   if (student.name.includes(",")) {
-    //     let name = student.name.split(",")[1].replace(" ", "");
-    //     let lastname = student.name.split(",")[0];
+      if (student.name.includes(",")) {
+        let name = student.name.split(",")[1].replace(" ", "");
+        let lastname = student.name.split(",")[0];
 
-    //     student.name = name;
-    //     student.lastname = lastname;
-    //   }
+        student.name = name;
+        student.lastname = lastname;
+      }
 
-    //   await db.student.create({
-    //     name: student.name,
-    //     lastname: student.lastname,
-    //     user: user._id,
-    //     course: [course[0]._id],
-    //   });
-    // });
+      await db.student.create({
+        name: student.name,
+        lastname: student.lastname,
+        user: user._id,
+        course: [course[0]._id],
+      });
+    });
 
     // console.log("done");
     // process.exit();
